@@ -1,4 +1,4 @@
-{% comment %}EasyLockdownSnippetRevision:20261025134904-6d65d442b83f{% endcomment %}
+{% comment %}EasyLockdownSnippetRevision:20261211191629-7269dca18708{% endcomment %}
 {% unless request.design_mode %}
 {% assign easylockdownON = false %} {% assign easylockdownRedirectURL = '' %} {% assign easylockdownPage404Title = '' %} {% assign easylockdownPage404Message = '' %} {% assign easylockdownLocaleRootUrl = '' %} {% for locale in shop.published_locales %} {% if shop.locale == locale.iso_code %} {% unless locale.primary %}{% assign easylockdownLocaleRootUrl = locale.root_url %}{% endunless %}{% break %} {% endif %} {% endfor %}
 {% assign easylockdownSuperPage = false %}{% assign proxyPageA = shop.url | append: '/a/' %}{% assign proxyPageApps = shop.url | append: '/apps/' %}{% assign proxyPageCommunity = shop.url | append: '/community/' %}{% assign proxyPageTools = shop.url | append: '/tools/' %}
@@ -33,10 +33,10 @@
       if( redirectTo == 'login' ) {
         if( window.easyLockdownLoginMode == 'classic' ) {
           redirectTo = '{{ easylockdownLocaleRootUrl }}/account/login';
-          if( !isShopifyPreviewHost ) redirectTo += '?checkout_url=' + encodeURIComponent(decodeURIComponent(window.location.href)) + '&return_to=' + encodeURIComponent(decodeURIComponent(window.location.pathname + window.location.search + window.location.hash));
+          if( !isShopifyPreviewHost ) redirectTo += '?checkout_url=' + encodeURIComponent(window.location.href) + '&return_to=' + encodeURIComponent(window.location.pathname + window.location.search + window.location.hash);
         } else {
           redirectTo = '/customer_authentication/login';
-          if( !isShopifyPreviewHost ) redirectTo += '?return_to=' + encodeURIComponent(decodeURIComponent(window.location.pathname + window.location.search + window.location.hash));
+          if( !isShopifyPreviewHost ) redirectTo += '?return_to=' + encodeURIComponent(window.location.pathname + window.location.search + window.location.hash);
         }
       }
       window.location.href = redirectTo;

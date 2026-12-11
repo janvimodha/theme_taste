@@ -1,4 +1,4 @@
-{% comment %}EasyLockdownSnippetRevision:20261025134904-6d65d442b83f{% endcomment %}
+{% comment %}EasyLockdownSnippetRevision:20261211191629-7269dca18708{% endcomment %}
 {% unless request.design_mode %}
 {% if elhDefines %}  {% assign elhDefines = elhDefines | split: '--elhResultItem--' %}  {% if elhDefines[0] == '1' %}{% assign easylockdownON = true %}{% endif %}  {% assign easylockdownRedirectURL = elhDefines[1] %}  {% assign easylockdownPage404Title = elhDefines[2] %}  {% assign easylockdownPage404Message = elhDefines[3] %}{% endif %}{% capture easylockdownPage404Content %}<div class="easylockdown404-content-container"><div class="easylockdown404-content-wrapper"><div class="easylockdown404-title-holder"><span class="easylockdown-title-404">{{ easylockdownPage404Title }}</span></div><div class="easylockdown404-content-holder rte"><div class="easylockdown-message-404">{{ easylockdownPage404Message }}</div></div></div></div>{% endcapture %}
 {% if easylockdownON %}<div id='easylockdown404'>{{ easylockdownPage404Content }}</div>{% else %}<div class='easylockdown-content'>{{ content_for_layout }}</div>{% endif %}
