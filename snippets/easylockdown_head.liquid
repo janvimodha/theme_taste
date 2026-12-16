@@ -1,4 +1,4 @@
-{% comment %}EasyLockdownSnippetRevision:20261211191629-7269dca18708{% endcomment %}
+{% comment %}EasyLockdownSnippetRevision:20261216064221-a7ad63c3814d{% endcomment %}
 {% unless request.design_mode %}
 {% assign easylockdownON = false %} {% assign easylockdownRedirectURL = '' %} {% assign easylockdownPage404Title = '' %} {% assign easylockdownPage404Message = '' %} {% assign easylockdownLocaleRootUrl = '' %} {% for locale in shop.published_locales %} {% if shop.locale == locale.iso_code %} {% unless locale.primary %}{% assign easylockdownLocaleRootUrl = locale.root_url %}{% endunless %}{% break %} {% endif %} {% endfor %}
 {% assign easylockdownSuperPage = false %}{% assign proxyPageA = shop.url | append: '/a/' %}{% assign proxyPageApps = shop.url | append: '/apps/' %}{% assign proxyPageCommunity = shop.url | append: '/community/' %}{% assign proxyPageTools = shop.url | append: '/tools/' %}
